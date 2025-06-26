@@ -537,18 +537,4 @@ function animateElement(element, properties, duration) {
 3. **Data Flow** - Pass data down, events up
 4. **Accessibility First** - Include ARIA labels and keyboard support from the start
 
-### Performance
-1. **Event Delegation** - Use delegation for dynamic content
-2. **Debounce Inputs** - Prevent excessive function calls
-3. **Virtual Lists** - Handle large datasets efficiently
-4. **Batch Updates** - Group DOM changes together
 
-### Maintainability
-1. **Consistent Naming** - Use clear, descriptive names
-2. **Modular CSS** - Organize styles by component
-3. **Documentation** - Comment complex interactions
-4. **Testing** - Write tests for user interactions
-
----
-
-*See also: [Performance Optimization](Performance-Optimization.md), [Coding Guidelines](Coding-Guidelines.md)*
