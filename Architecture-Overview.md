@@ -1,3 +1,10 @@
+## 🎨 Design Philosophy
+
+### Accessibility Principles
+- **High contrast** text and UI elements
+- **Colorblind-safe** profession color assignments
+- **Keyboard navigation** for all interactive elements
+
 ### 🧠 Modern State Management
 - **[Zustand](https://github.com/pmndrs/zustand)** for predictable state management
 - **Normalized data structure** with O(1) lookups
@@ -10,61 +17,54 @@
 - **Edge highlighting** for input/output relationships
 - **Performance optimizations** for large datasets
 
-### 📁 Data Architecture
+## File Structure & Organization
 ```
-data/
-├── items.json          # All craftable items
-├── crafts.json         # All crafting recipes  
-├── requirements.json   # Tool/profession/building needs
-└── metadata/
-    ├── professions.json
-    ├── tools.json
-    └── buildings.json
-```
-
-### 🔑 Entity ID System
-All entities use a consistent ID format:
-```
-[entity-type]:[category]:[identifier]
-
-Examples:
-- item:grain:embergrain
-- craft:cooking:berry-pie
-- profession:tailoring:fiber-weaving
+├── main.js                    # Application entry point
+├── lib/
+│   ├── common.js             # Constants, utilities, DOM helpers
+│   └── store-helpers.js      # Data access patterns
+└── components/
+    ├── ui.js                 # Sidebar, search, item details
+    ├── graph.js              # Network visualization
+    ├── crafting.js           # Queue management, resource calculation
+    └── filters.js            # Profession and dependency filtering
 ```
 
-## 🎨 Design Philosophy
+- **Entry Point:** `main.js` initializes all components in correct order
+- **Common Libraries:** Shared constants, utilities, and data access patterns in `lib/`
+- **Components:** Feature-focused modules in `components/` directory
+- **Clean Imports:** Use ES6 imports/exports, import only what's needed
 
-### Monokai Color Palette
-- **Background**: `#272822` (Dark charcoal)
-- **Text**: `#f8f8f2` (Off-white)
-- **Accent 1**: `#f92672` (Pink/magenta)
-- **Accent 2**: `#a6e22e` (Green)
-- **Accent 3**: `#66d9ef` (Cyan)
-- **Accent 4**: `#fd971f` (Orange)
-- **Accent 5**: `#e6db74` (Yellow)
+## � Data Structure & Management
 
-### Accessibility Principles
-- **High contrast** text and UI elements
-- **Colorblind-safe** profession color assignments
-- **Keyboard navigation** for all interactive elements
+BitCrafty uses a **normalized, modular data architecture** with globally unique namespaced IDs for all entities. This approach ensures data integrity, enables efficient lookups, and supports scalable development.
 
-## 🛠️ Technical Reference
+### Data Organization
+```
+/data
+  items.json              ← Core game items (58 items)
+  crafts.json             ← All crafting recipes (38 crafts)
+  requirements.json       ← Tool/profession/building requirements (14 requirements)
+  metadata/
+    professions.json      ← Profession definitions with colors (10 professions)
+    tools.json            ← Available tools metadata
+    buildings.json        ← Building definitions
+```
 
-### Performance Features
-- **O(1) data lookups** using normalized object stores
-- **Batch rendering updates** for smooth UI
-- **Lazy loading** of graph data
-- **Efficient filtering** with Set-based operations
+### ID Format Standard
+All entities use the pattern: `[entity-type]:[category]:[identifier]`
 
-### Browser Compatibility
-- **Modern browsers** (Chrome 80+, Firefox 75+, Safari 13+)
-- **ES6+ support** required
-- **Local storage** for settings persistence
-- **No server dependencies** - runs entirely client-side
+**Examples:**
+- Items: `item:farming:embergrain`, `item:tailoring:cloth-tarp`
+- Crafts: `craft:cooking:berry-pie`, `craft:forestry:wood-log`
+- Requirements: `requirement:tailoring:basic-loom`, `requirement:fishing:basic-tools`
+- Professions: `profession:tailoring`, `profession:cooking`
 
-### Development Standards
-- **ES6+ JavaScript** with modern syntax
-- **Separation of concerns** between data, UI, and state
-- **Zustand store** as single source of truth
-- **Consistent error handling** and user feedback
+### Key Benefits
+- **O(1) lookups** using normalized Record<string, Entity> maps
+- **Globally unique IDs** prevent collisions and enable data merging
+- **Human-readable** identifiers for debugging and development
+- **Graph-compatible** IDs work seamlessly with vis-network
+- **Validation-ready** structure supports comprehensive data integrity testing
+
+For complete data format specifications, see the [Data Directory README](https://github.com/Kyzael/BitCrafty/blob/main/data/README.md)
