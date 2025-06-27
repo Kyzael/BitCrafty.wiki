@@ -1,5 +1,3 @@
-## 🏗️ Architecture Overview
-
 ### 🧠 Modern State Management
 - **[Zustand](https://github.com/pmndrs/zustand)** for predictable state management
 - **Normalized data structure** with O(1) lookups
