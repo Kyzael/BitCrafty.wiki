@@ -48,7 +48,6 @@ Examples:
 - **High contrast** text and UI elements
 - **Colorblind-safe** profession color assignments
 - **Keyboard navigation** for all interactive elements
-- **Screen reader** compatibility with proper ARIA labels
 
 ## 🛠️ Technical Reference
 
