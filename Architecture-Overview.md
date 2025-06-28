@@ -246,9 +246,9 @@ function handleEvent(event) {
 
 ## 📚 Related Documentation
 
-- **[Coding Standards](../.github/instructions/coding_standards.instructions.md)** - Complete development guidelines
-- **[Testing Guide](../tests/README.md)** - Comprehensive testing documentation  
+- **[Coding Standards](https://github.com/Kyzael/BitCrafty/blob/main/.github/instructions/coding_standards.instructions.md)** - Complete development guidelines
+- **[Testing Guide](https://github.com/Kyzael/BitCrafty/blob/main/tests/README.md)** - Comprehensive testing documentation  
 - **[User Guide](User-Guide.md)** - End-user application documentation
-- **[Data Directory](../data/README.md)** - JSON data format specifications
+- **[Data Directory](https://github.com/Kyzael/BitCrafty/blob/main/data/README.md)** - JSON data format specifications
 
 This architecture enables **rapid development**, **easy maintenance**, and **reliable testing** while keeping the codebase simple and accessible to contributors of all skill levels.
